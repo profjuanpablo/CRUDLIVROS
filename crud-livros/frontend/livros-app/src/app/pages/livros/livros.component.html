@@ -1,0 +1,133 @@
+<div class="container mt-5">
+
+  <h1 class="mb-4">
+    CRUD DE LIVROS
+  </h1>
+
+  <!-- FORMULÁRIO -->
+
+  <div class="card p-4 mb-4">
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        ID
+      </label>
+
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="livro.id">
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Título
+      </label>
+
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="livro.titulo">
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Autor
+      </label>
+
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="livro.autor">
+    </div>
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Preço
+      </label>
+
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="livro.preco">
+    </div>
+
+    <button
+      class="btn btn-primary me-2"
+      (click)="salvar()">
+
+      {{ editando ? 'Atualizar' : 'Cadastrar' }}
+
+    </button>
+
+    <button
+      class="btn btn-secondary"
+      (click)="cancelar()">
+
+      Cancelar
+
+    </button>
+
+  </div>
+
+  <!-- TABELA -->
+
+  <table class="table table-striped">
+
+    <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Preço</th>
+        <th>Ações</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let item of livros">
+
+        <td>{{ item.id }}</td>
+
+        <td>{{ item.titulo }}</td>
+
+        <td>{{ item.autor }}</td>
+
+        <td>{{ item.preco }}</td>
+
+        <td>
+
+          <button
+            class="btn btn-warning btn-sm me-2"
+            (click)="editar(item)">
+
+            Editar
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="excluir(item.id)">
+
+            Excluir
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
